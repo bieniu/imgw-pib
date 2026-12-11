@@ -327,7 +327,7 @@ test = [
 requires-dist = [
     { name = "aiofiles" },
     { name = "aiohttp", specifier = ">=3.14.4" },
-    { name = "yarl" },
+    { name = "yarl", specifier = ">=1.25.1" },
 ]
 
 [package.metadata.requires-dev]
