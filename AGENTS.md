@@ -35,7 +35,7 @@ imgw_pib/
 
 ## Implementation guidelines
 - Keep all I/O async; use `aiohttp.ClientSession` from the caller, and `aiofiles` for local file reads
-- Use `orjson` for JSON parsing/serialization and `yarl.URL` for endpoint construction
+- Use the standard library `json` for JSON parsing/serialization and `yarl.URL` for endpoint construction
 - Keep endpoints/constants in `imgw_pib/const.py` and avoid scattering URLs
 - Preserve the public API and model shapes; breaking changes require explicit discussion
 - Prefer `ApiError` for API-level failures and use lazy logging (`_LOGGER.debug("msg %s", value)`)

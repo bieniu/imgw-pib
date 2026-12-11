@@ -1,5 +1,6 @@
 """Python wrapper for IMGW-PIB API."""
 
+import json
 import logging
 import re
 from datetime import UTC, datetime
@@ -7,7 +8,6 @@ from http import HTTPStatus
 from typing import TYPE_CHECKING, Any, Self
 
 import aiofiles
-import orjson
 from aiohttp import ClientSession
 from yarl import URL
 
@@ -118,7 +118,7 @@ class ImgwPib:
             if ImgwPib._weather_stations_info_cache is None:
                 async with aiofiles.open(WEATHER_STATIONS_INFO_FILE, mode="rb") as file:
                     content = await file.read()
-                ImgwPib._weather_stations_info_cache = orjson.loads(content)
+                ImgwPib._weather_stations_info_cache = json.loads(content)
 
             if TYPE_CHECKING:
                 assert ImgwPib._proxy_weather_stations_cache is not None
@@ -142,7 +142,7 @@ class ImgwPib:
             if ImgwPib._rivers_info_cache is None:
                 async with aiofiles.open(RIVERS_INFO_FILE, mode="rb") as file:
                     content = await file.read()
-                ImgwPib._rivers_info_cache = orjson.loads(content)
+                ImgwPib._rivers_info_cache = json.loads(content)
 
             self._rivers_info = ImgwPib._rivers_info_cache
 
@@ -163,7 +163,7 @@ class ImgwPib:
         if ImgwPib._proxy_weather_stations_cache is None:
             async with aiofiles.open(PROXY_WEATHER_STATIONS_FILE, mode="rb") as file:
                 content = await file.read()
-            ImgwPib._proxy_weather_stations_cache = orjson.loads(content)
+            ImgwPib._proxy_weather_stations_cache = json.loads(content)
 
         self._weather_station_list.update(
             {
